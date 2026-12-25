@@ -1,819 +1,95 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NikolEdits — Wedding Films & Editorial | Nikol Steban Jaramillo</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#0b0b0c',
-                        surface: '#141416',
-                        surfaceLight: '#1c1c1f',
-                        champagne: '#d4af37',
-                        champagneLight: '#e5c687',
-                        ivory: '#f5f2eb',
-                        muted: '#a3a09a'
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #0b0b0c;
-            color: #f5f2eb;
-            overflow-x: hidden;
-        }
-
-        /* Film grain subtle texture overlay */
-        .film-grain {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 40;
-            opacity: 0.03;
-            background-image: radial-gradient(#f5f2eb 1px, transparent 0);
-            background-size: 24px 24px;
-        }
-
-        /* Reveal animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Smooth accordion for editing notes */
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-            opacity: 0;
-        }
-        .accordion-content.open {
-            max-height: 520px;
-            opacity: 1;
-        }
-
-        /* Gold shimmer divider */
-        .gold-line {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0b0c;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2a2a2e;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #d4af37;
-        }
-
-        /* Video Modal animation */
-        #videoModal {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-        #videoModal.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        #videoModal .modal-inner {
-            transform: scale(0.95) translateY(10px);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #videoModal.open .modal-inner {
-            transform: scale(1) translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikol Jaramillo, editor de bodas</title>
+<meta name="description" content="Edición de video de bodas. Montaje en Premiere Pro y color en DaVinci Resolve. Español e inglés.">
+<meta name="theme-color" content="#0f0f11">
+<link rel="icon" type="image/png" sizes="32x32" href="Recursos/favicon-nikol-32.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nikol Jaramillo, editor de bodas">
+<meta property="og:description" content="Bodas que se vuelven a ver. Montaje en Premiere Pro y color en DaVinci Resolve.">
+<meta property="og:image" content="https://i.ytimg.com/vi/iOdIwNEGRU8/hqdefault.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web/estilo.css?v=1">
 </head>
-<body class="font-sans antialiased selection:bg-champagne/30 selection:text-ivory">
+<body>
+<header><div class="wrap">
+  <a class="name" href="index.html">Nikol Jaramillo</a>
+  <nav>
+    <a class="t solo" href="#portafolio" data-t="nWork">Bodas</a>
+    <a class="t" href="#contacto" data-t="nTalk">Contacto</a>
+    <span class="lang"><button type="button" class="t" data-l="en" aria-label="English">EN</button><button type="button" class="t" data-l="es" aria-label="Español">ES</button></span>
+  </nav>
+</div></header>
 
-    <!-- Subtle editorial texture -->
-    <div class="film-grain"></div>
-
-    <!-- Navigation Bar -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-30 transition-all duration-300 border-b border-transparent">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
-            <a href="#inicio" class="group flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full border border-champagne/50 flex items-center justify-center bg-surface/80 group-hover:border-champagne transition-colors">
-                    <span class="font-serif text-lg text-champagne font-semibold tracking-wider">N</span>
-                </div>
-                <div class="leading-tight">
-                    <span class="block font-serif text-xl sm:text-2xl tracking-wide text-ivory">NikolEdits</span>
-                    <span class="block text-[10px] uppercase tracking-[0.26em] text-champagneLight/80">Wedding Films</span>
-                </div>
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-ivory/75">
-                <a href="#portafolio" class="hover:text-champagne transition-colors py-2">Portafolio</a>
-                <a href="#proceso" class="hover:text-champagne transition-colors py-2">Mi Proceso</a>
-                <a href="#contacto" class="hover:text-champagne transition-colors py-2">Contacto</a>
-                <a href="https://nikol000001.github.io/NikolEdits/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-champagne/40 text-champagneLight hover:bg-champagne hover:text-obsidian transition-all duration-300">
-                    Portafolio General
-                </a>
-            </nav>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg border border-ivory/15 text-ivory hover:border-champagne transition-colors">
-                <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Drawer -->
-        <div id="mobileMenu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-b border-ivory/10 px-6 py-5 space-y-4">
-            <a href="#portafolio" class="block text-sm uppercase tracking-[0.2em] text-ivory/85 hover:text-champagne py-1">Portafolio</a>
-            <a href="#proceso" class="block text-sm uppercase tracking-[0.2em] text-ivory/85 hover:text-champagne py-1">Mi Proceso</a>
-            <a href="#contacto" class="block text-sm uppercase tracking-[0.2em] text-ivory/85 hover:text-champagne py-1">Contacto</a>
-            <a href="https://nikol000001.github.io/NikolEdits/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-champagneLight pt-2 border-t border-ivory/10 w-full">
-                <span>Visitar Portafolio General</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
-        </div>
-    </header>
-
-    <main>
-        <!-- 1. HERO CINEMATOGRÁFICO -->
-        <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-5 sm:px-8 overflow-hidden">
-            <!-- Atmospheric cinematic backdrop -->
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.12)_0%,_rgba(11,11,12,0.92)_58%,_#0b0b0c_100%)]"></div>
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-64 bg-champagne/5 blur-[120px] rounded-full pointer-events-none"></div>
-
-            <!-- Subtle letterbox cinema frames -->
-            <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 w-px h-40 bg-gradient-to-b from-transparent via-champagne/30 to-transparent"></div>
-            <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 w-px h-40 bg-gradient-to-b from-transparent via-champagne/30 to-transparent"></div>
-
-            <div class="relative z-10 max-w-4xl mx-auto text-center">
-                <!-- Location badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/80 border border-champagne/25 text-champagneLight text-[11px] sm:text-xs uppercase tracking-[0.22em] mb-8 reveal active">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-champagne"></i>
-                    <span>Cali, Colombia — Disponible para proyectos internacionales</span>
-                </div>
-
-                <!-- Main Headline -->
-                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-ivory leading-[1.08] mb-6 reveal active">
-                    NikolEdits <span class="text-champagne italic font-normal">—</span><br>
-                    <span class="bg-gradient-to-r from-ivory via-champagneLight to-champagne bg-clip-text text-transparent">
-                        Wedding Films &amp; Editorial
-                    </span>
-                </h1>
-
-                <!-- Subtitle -->
-                <p class="max-w-2xl mx-auto text-base sm:text-lg text-muted font-light leading-relaxed mb-10 reveal active">
-                    Storytelling emocional y postproducción cinematográfica de bodas. Transformo cada voto, mirada y celebración en una película atemporal editada con precisión narrativa y color de cine.
-                </p>
-
-                <!-- Author signature -->
-                <p class="text-xs uppercase tracking-[0.28em] text-ivory/50 mb-10 reveal active">
-                    Editado por <span class="text-ivory/85">Nikol Steban Jaramillo Quiñones</span>
-                </p>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
-                    <a href="#portafolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-champagne to-champagneLight text-obsidian font-medium text-sm uppercase tracking-[0.16em] hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] transition-all duration-300">
-                        <i data-lucide="play" class="w-4 h-4 fill-obsidian"></i>
-                        <span>Ver Portafolio</span>
-                    </a>
-                    <a href="#proceso" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full border border-ivory/25 bg-surface/50 text-ivory font-normal text-sm uppercase tracking-[0.16em] hover:border-champagne hover:text-champagneLight transition-all duration-300">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-                        <span>Mi Proceso</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Scroll indicator -->
-            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-ivory/35">
-                <span class="text-[10px] uppercase tracking-[0.25em]">Deslizar</span>
-                <div class="w-px h-8 bg-gradient-to-b from-champagne/60 to-transparent"></div>
-            </div>
-        </section>
-
-        <!-- 2. ESTADÍSTICAS / CREDENCIALES RÁPIDAS -->
-        <section class="relative z-10 px-5 sm:px-8 -mt-4 mb-20">
-            <div class="max-w-5xl mx-auto rounded-2xl bg-surface/90 backdrop-blur-md border border-ivory/10 p-6 sm:p-8 shadow-2xl reveal">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-ivory/10 text-center">
-                    <div class="pt-2 md:pt-0">
-                        <p class="font-serif text-4xl sm:text-5xl text-champagne font-medium mb-1">03</p>
-                        <p class="text-xs uppercase tracking-[0.22em] text-ivory font-medium mb-1">Bodas Destacadas</p>
-                        <p class="text-xs text-muted font-light">Historias completas editadas de principio a fin</p>
-                    </div>
-                    <div class="pt-6 md:pt-0 md:pl-8">
-                        <p class="font-serif text-3xl sm:text-4xl text-ivory font-medium mb-2 flex items-center justify-center gap-2">
-                            <span class="text-champagneLight">Dual</span> Workflow
-                        </p>
-                        <p class="text-xs uppercase tracking-[0.22em] text-ivory font-medium mb-1">Final Cut Pro &amp; DaVinci Resolve</p>
-                        <p class="text-xs text-muted font-light">Montaje narrativo ágil y etalonaje profesional</p>
-                    </div>
-                    <div class="pt-6 md:pt-0 md:pl-8">
-                        <p class="font-serif text-4xl sm:text-5xl text-champagne font-medium mb-1">4K</p>
-                        <p class="text-xs uppercase tracking-[0.22em] text-ivory font-medium mb-1">Alta Definición</p>
-                        <p class="text-xs text-muted font-light">Masterización lista para cine, web y archivo</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. PORTAFOLIO DE BODAS -->
-        <section id="portafolio" class="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
-                <div>
-                    <p class="text-xs uppercase tracking-[0.28em] text-champagne mb-3">Selección Editorial</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ivory leading-tight">
-                        Películas de Boda
-                    </h2>
-                </div>
-
-                <!-- Interactive Filters with localStorage persistence -->
-                <div class="flex flex-wrap items-center gap-2" id="filterBar">
-                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] border transition-all duration-300">
-                        Todas (3)
-                    </button>
-                    <button data-filter="favorites" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] border transition-all duration-300 inline-flex items-center gap-1.5">
-                        <i data-lucide="heart" class="w-3.5 h-3.5"></i>
-                        <span>Favoritas (<span id="favCount">0</span>)</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Wedding Cards Grid -->
-            <div id="weddingsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">
-                <!-- Populated dynamically by JavaScript for clean state, filtering, favorites & accordion control -->
-            </div>
-
-            <!-- Empty state for favorites filter -->
-            <div id="emptyFavorites" class="hidden text-center py-16 px-6 rounded-2xl bg-surface border border-ivory/10 mt-6">
-                <i data-lucide="heart" class="w-10 h-10 text-champagne/50 mx-auto mb-4"></i>
-                <h3 class="font-serif text-2xl text-ivory mb-2">Aún no has guardado favoritas</h3>
-                <p class="text-sm text-muted max-w-md mx-auto mb-6">Toca el ícono de corazón en cualquiera de las tres bodas para guardarla en tu lista personal.</p>
-                <button onclick="setFilter('all')" class="px-6 py-2.5 rounded-full border border-champagne text-champagneLight text-xs uppercase tracking-[0.18em] hover:bg-champagne hover:text-obsidian transition-colors">
-                    Ver todas las bodas
-                </button>
-            </div>
-        </section>
-
-        <div class="max-w-7xl mx-auto px-8"><div class="gold-line"></div></div>
-
-        <!-- 4. MI PROCESO DE POSTPRODUCCIÓN -->
-        <section id="proceso" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                <p class="text-xs uppercase tracking-[0.28em] text-champagne mb-3">Detrás de la Línea de Tiempo</p>
-                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ivory mb-4">
-                    Mi Proceso de Postproducción
-                </h2>
-                <p class="text-sm sm:text-base text-muted font-light leading-relaxed">
-                    Combino la velocidad organizativa y narrativa de <span class="text-ivory/90">Final Cut Pro</span> con la precisión cromática de <span class="text-ivory/90">DaVinci Resolve</span> para entregar películas que emocionan desde el primer segundo.
-                </p>
-            </div>
-
-            <!-- Interactive Tabs -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
-                <!-- Left: Step Selectors -->
-                <div class="lg:col-span-5 space-y-3" id="processTabs">
-                    <!-- Rendered dynamically via JS -->
-                </div>
-
-                <!-- Right: Step Detail Panel -->
-                <div class="lg:col-span-7">
-                    <div id="processDetail" class="rounded-2xl bg-surface border border-champagne/20 p-7 sm:p-10 min-h-[340px] flex flex-col justify-between relative overflow-hidden shadow-2xl">
-                        <!-- Subtle ambient glow -->
-                        <div class="absolute -top-20 -right-20 w-56 h-56 bg-champagne/10 blur-[80px] rounded-full pointer-events-none"></div>
-                        <div id="processDetailContent" class="relative z-10">
-                            <!-- Filled dynamically -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="max-w-7xl mx-auto px-8"><div class="gold-line"></div></div>
-
-        <!-- 5. CONTACTO / CTA -->
-        <section id="contacto" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Left CTA Copy -->
-                <div class="lg:col-span-5 reveal">
-                    <p class="text-xs uppercase tracking-[0.28em] text-champagne mb-3">Trabajemos Juntos</p>
-                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ivory leading-tight mb-5">
-                        Dale a tu boda el acabado de cine que merece
-                    </h2>
-                    <p class="text-sm sm:text-base text-muted font-light leading-relaxed mb-8">
-                        Si eres una pareja buscando revivir su gran día o una productora que necesita un editor confiable para delegar bodas con narrativa y color impecable, conversemos sobre tu proyecto.
-                    </p>
-
-                    <div class="space-y-4 mb-8 text-sm">
-                        <div class="flex items-center gap-3.5 text-ivory/85">
-                            <div class="w-10 h-10 rounded-full bg-surface border border-ivory/10 flex items-center justify-center text-champagne">
-                                <i data-lucide="map-pin" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-[0.16em] text-muted">Base</p>
-                                <p>Cali, Colombia (Trabajo remoto global)</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3.5 text-ivory/85">
-                            <div class="w-10 h-10 rounded-full bg-surface border border-ivory/10 flex items-center justify-center text-champagne">
-                                <i data-lucide="film" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-[0.16em] text-muted">Especialidad</p>
-                                <p>Final Cut Pro &amp; DaVinci Resolve</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://nikol000001.github.io/NikolEdits/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-champagne/50 text-champagneLight text-xs uppercase tracking-[0.18em] hover:bg-champagne hover:text-obsidian transition-all duration-300">
-                        <span>Ver Portafolio General</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </a>
-                </div>
-
-                <!-- Right: Interactive Quote Form -->
-                <div class="lg:col-span-7 reveal">
-                    <div class="rounded-2xl bg-surface border border-ivory/10 p-6 sm:p-9 shadow-2xl">
-                        <h3 class="font-serif text-2xl sm:text-3xl text-ivory mb-2">Solicitar cotización</h3>
-                        <p class="text-xs text-muted mb-7">Cuéntame los detalles de tu boda o volumen de material para preparar una propuesta.</p>
-
-                        <form id="quoteForm" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="name" class="block text-xs uppercase tracking-[0.16em] text-ivory/75 mb-2">Nombre completo *</label>
-                                    <input type="text" id="name" required placeholder="Ej. Camila y Andrés" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ivory/15 text-ivory text-sm placeholder:text-ivory/25 focus:outline-none focus:border-champagne transition-colors">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-xs uppercase tracking-[0.16em] text-ivory/75 mb-2">Correo electrónico *</label>
-                                    <input type="email" id="email" required placeholder="tu@correo.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ivory/15 text-ivory text-sm placeholder:text-ivory/25 focus:outline-none focus:border-champagne transition-colors">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="projectType" class="block text-xs uppercase tracking-[0.16em] text-ivory/75 mb-2">Tipo de servicio</label>
-                                    <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ivory/15 text-ivory text-sm focus:outline-none focus:border-champagne transition-colors">
-                                        <option value="Película completa de boda (10-18 min)">Película completa (10–18 min)</option>
-                                        <option value="Highlight / Resumen cinematográfico (3-5 min)">Highlight cinematográfico (3–5 min)</option>
-                                        <option value="Color Grading en DaVinci Resolve">Color Grading en DaVinci Resolve</option>
-                                        <option value="Edición continua para productora">Edición continua para productora</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="weddingDate" class="block text-xs uppercase tracking-[0.16em] text-ivory/75 mb-2">Fecha estimada</label>
-                                    <input type="date" id="weddingDate" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ivory/15 text-ivory text-sm focus:outline-none focus:border-champagne transition-colors">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="message" class="block text-xs uppercase tracking-[0.16em] text-ivory/75 mb-2">Detalles del proyecto *</label>
-                                <textarea id="message" rows="4" required placeholder="Cuéntame sobre la locación, duración aproximada del material bruto y el estilo que buscas..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-ivory/15 text-ivory text-sm placeholder:text-ivory/25 focus:outline-none focus:border-champagne transition-colors resize-none"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-champagne to-champagneLight text-obsidian font-medium text-sm uppercase tracking-[0.16em] hover:shadow-[0_0_24px_rgba(212,175,55,0.28)] transition-all duration-300 flex items-center justify-center gap-2">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>Enviar Solicitud</span>
-                            </button>
-                        </form>
-
-                        <!-- Confirmation message -->
-                        <div id="formSuccess" class="hidden mt-6 p-4 rounded-xl bg-champagne/10 border border-champagne/40 text-champagneLight text-sm flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
-                            <div>
-                                <p class="font-medium text-ivory">¡Solicitud guardada con éxito!</p>
-                                <p class="text-xs text-ivory/75 mt-1">Tu mensaje ha quedado registrado en tu navegador como demostración local. También puedes contactarme directamente a través del portafolio general.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-ivory/10 bg-surface/60 py-10 px-5 sm:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-            <div class="flex items-center gap-2.5">
-                <span class="font-serif text-lg text-ivory">NikolEdits</span>
-                <span>•</span>
-                <span>Nikol Steban Jaramillo Quiñones</span>
-            </div>
-            <p>© <span id="currentYear"></span> NikolEdits — Cali, Colombia. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <!-- Responsive YouTube Modal Player -->
-    <div id="videoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/90 backdrop-blur-md p-4 sm:p-6">
-        <div class="modal-inner w-full max-w-5xl rounded-2xl bg-surface border border-champagne/30 overflow-hidden shadow-2xl">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 py-4 border-b border-ivory/10">
-                <div class="pr-4">
-                    <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl text-ivory truncate">Reproductor</h3>
-                    <p id="modalMeta" class="text-xs text-champagneLight"></p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-ivory/20 text-xs text-ivory/85 hover:border-champagne hover:text-champagneLight transition-colors">
-                        <span>Abrir en YouTube</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <button id="closeModalBtn" aria-label="Cerrar reproductor" class="w-9 h-9 rounded-full bg-obsidian border border-ivory/15 flex items-center justify-center text-ivory hover:border-champagne hover:text-champagne transition-colors">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- 16:9 Responsive Iframe Container -->
-            <div class="relative w-full pt-[56.25%] bg-black">
-                <iframe id="modalIframe" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-        </div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="big split" data-t="h1">Bodas que se vuelven a ver.</h1>
+      <div class="lead">
+        <p data-t="sub">Soy Nikol, editor de video de bodas. Tú mandas el material y yo te devuelvo la película lista para entregar.</p>
+        <a class="btn" href="#contacto" data-t="cta">Cuéntame de la boda</a>
+      </div>
     </div>
+    <div class="reel"><button type="button" id="reel"><img alt=""></button></div>
+    <div class="wrap ctl"><button type="button" class="t" id="play" data-t="play">Reproducir</button><span class="t" id="reelName"></span></div>
+  </section>
 
-    <script>
-        // --- 1. DATA: LAS 3 BODAS EXACTAS ---
-        const WEDDINGS = [
-            {
-                id: 'fernanda-kevin',
-                title: 'Nuestra Boda - Fernanda & Kevin 2026',
-                duration: '15:23',
-                year: '2026',
-                youtubeUrl: 'https://youtu.be/iOdIwNEGRU8?si=Th031XJXeBRCqVHb',
-                embedUrl: 'https://www.youtube.com/embed/iOdIwNEGRU8',
-                thumbnail: 'https://img.youtube.com/vi/iOdIwNEGRU8/hqdefault.jpg',
-                software: ['Final Cut Pro', 'DaVinci Resolve'],
-                summary: 'Locación en ex-hacienda colonial, narrativa completa desde los preparativos de la novia y el novio, ceremonia al aire libre con humo de colores, hasta la recepción y fiesta nocturna con mariachis. Montaje de ritmo dinámico alternando tomas aéreas de dron y primeros planos íntimos.',
-                editingNotes: {
-                    montaje: 'Alternancia rítmica entre planos generales con dron para situar la ex-hacienda colonial y primeros planos íntimos durante los preparativos y el momento del humo de colores.',
-                    color: 'Etalonaje cálido y natural en DaVinci Resolve, equilibrando la luz solar exterior de la ceremonia con la iluminación nocturna y cálida de la recepción con mariachis.'
-                }
-            },
-            {
-                id: 'carlos-medalit',
-                title: 'Nuestra Boda - Carlos & Medalit 2026',
-                duration: '09:17',
-                year: '2026',
-                youtubeUrl: 'https://youtu.be/GlZd1GEfUT4?si=ZqOm0Wxez_Um49V_',
-                embedUrl: 'https://www.youtube.com/embed/GlZd1GEfUT4',
-                thumbnail: 'https://img.youtube.com/vi/GlZd1GEfUT4/hqdefault.jpg',
-                software: ['Final Cut Pro', 'DaVinci Resolve'],
-                summary: 'Celebración en Huancavelica / Yauli (10 de octubre de 2026), combinando ceremonia religiosa en Iglesia Santa Ana, ceremonia civil y gran fiesta con orquesta en la Plaza Principal. Edición centrada en integrar los votos y el audio ambiental con el pulso musical en vivo.',
-                editingNotes: {
-                    montaje: 'Sincronización multicámara de votos religiosos, ceremonia civil y audio ambiental en vivo para construir un puente sonoro orgánico hacia el ritmo de la orquesta en la Plaza Principal.',
-                    color: 'Corrección de temperatura de color entre los interiores de la Iglesia Santa Ana y la luz exterior en altura, protegiendo siempre los tonos de piel naturales.'
-                }
-            },
-            {
-                id: 'david-chabeli',
-                title: 'David & Chabeli — Nuestra Boda',
-                duration: '11:31',
-                year: '+9.3K vistas',
-                youtubeUrl: 'https://youtu.be/nae8a4YYKiw?si=hFXLUVMpPDhT48VE',
-                embedUrl: 'https://www.youtube.com/embed/nae8a4YYKiw',
-                thumbnail: 'https://img.youtube.com/vi/nae8a4YYKiw/hqdefault.jpg',
-                software: ['Final Cut Pro', 'DaVinci Resolve'],
-                summary: 'Película de boda con atmósfera romántica y celebración vibrante de principio a fin, con más de 9.3K visualizaciones. Ritmo narrativo que evoluciona desde la emotividad acústica hasta la energía de la pista de baile.',
-                editingNotes: {
-                    montaje: 'Construcción progresiva de la energía narrativa: apertura pausada con acompañamiento acústico y aceleración gradual de cortes sincronizados con el clímax de la pista de baile.',
-                    color: 'Look cinematográfico de alto contraste suave, realzando las luces de la fiesta y manteniendo un negro profundo elegante en las escenas nocturnas.'
-                }
-            }
-        ];
+  <section class="work-s" id="portafolio">
+    <div class="wrap">
+      <h2 class="ask" data-t="hWork">Mira las bodas completas</h2>
+      <div class="work" id="grid"></div>
+    </div>
+  </section>
 
-        // --- 2. DATA: PROCESO DE POSTPRODUCCIÓN ---
-        const PROCESS_STEPS = [
-            {
-                num: '01',
-                shortTitle: 'Ingesta & Curaduría',
-                tool: 'Final Cut Pro',
-                icon: 'folder-kanban',
-                title: 'Ingesta, Sincronización y Curaduría',
-                description: 'Todo gran montaje comienza con un orden impecable. Organizo el material bruto mediante bibliotecas, colecciones inteligentes y palabras clave (preparativos, ceremonia, dron, recepción, fiesta). Sincronizo de forma multicámara los audios de votos, solaperos y grabadoras de consola para no perder ni una sola palabra emotiva.'
-            },
-            {
-                num: '02',
-                shortTitle: 'Narrativa & Ritmo',
-                tool: 'Final Cut Pro',
-                icon: 'scissors',
-                title: 'Estructura Narrativa y Montaje Rítmico',
-                description: 'Construyo el arco emocional de la película desde la calma de los preparativos hasta la euforia de la fiesta. Realizo cortes precisos al ritmo de la música, entrelazando el audio en vivo de la ceremonia y aplicando diseño sonoro sutil (ambientes, transiciones y silencios con intención).'
-            },
-            {
-                num: '03',
-                shortTitle: 'Color Grading',
-                tool: 'DaVinci Resolve',
-                icon: 'palette',
-                title: 'Corrección y Etalonaje de Color',
-                description: 'Llevo el montaje a DaVinci Resolve para igualar cámaras, balancear la exposición y la temperatura entre escenarios distintos (iglesias, exteriores con dron, salones con luces LED). Finalmente, diseño un look cinematográfico cálido y natural que protege la fidelidad de los tonos de piel.'
-            },
-            {
-                num: '04',
-                shortTitle: 'Masterización',
-                tool: 'Control de Calidad',
-                icon: 'award',
-                title: 'Masterización y Entrega Final',
-                description: 'Realizo una revisión exhaustiva cuadro por cuadro: niveles de sonoridad equilibrados para dispositivos móviles y televisores, limpieza de imperfecciones y exportación en máxima calidad (4K) lista para proyectar, compartir en YouTube y conservar como recuerdo familiar eterno.'
-            }
-        ];
+  <section class="tools-s">
+    <div class="wrap">
+      <h2 class="ask" data-t="hTools">Con qué trabajo</h2>
+      <ul class="tools">
+        <li><span class="big">Premiere Pro</span><span class="soft" data-t="tPr">Montaje, sonido y entrega</span></li>
+        <li><span class="big">DaVinci Resolve</span><span class="soft" data-t="tDv">Colorización</span></li>
+      </ul>
+    </div>
+    <a class="all" href="https://nikol000001.github.io/NikolEdits/">
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <div class="wrap row"><span class="big" data-t="all">Mira mis otros videos</span><span class="soft" data-t="allSub">Portafolio principal</span></div>
+    </a>
+  </section>
 
-        // --- 3. STATE & LOCALSTORAGE ---
-        let favorites = JSON.parse(localStorage.getItem('nikoledits_favorites') || '[]');
-        let currentFilter = localStorage.getItem('nikoledits_filter') || 'all';
-        let activeProcessStep = 0;
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2 class="big" data-t="h2">Cuéntame de la boda.</h2>
+      <div class="two">
+        <div>
+          <p data-t="pref">Escríbeme como prefieras</p>
+          <ul class="ways">
+            <li><a href="mailto:nikjarqui@gmail.com"><span data-t="wMail">Correo</span><span>nikjarqui@gmail.com</span></a></li>
+            <li><button type="button" id="copy"><span data-t="wCopy">Copiar mi correo</span><span id="copied" role="status"></span></button></li>
+            <li><a href="https://x.com/nikoleditss" target="_blank" rel="noopener"><span>X</span><span>@nikoleditss</span></a></li>
+          </ul>
+        </div>
+        <form id="form">
+          <fieldset><legend data-t="fType">¿Qué necesitas?</legend><div class="pick" id="pick"></div></fieldset>
+          <label><span class="lab" data-t="fMail">Tu correo</span><input class="in" type="email" name="email" required autocomplete="email" placeholder="you@email.com"></label>
+          <label><span class="lab" data-t="fMsg">¿Algo más? (opcional)</span><textarea class="in" name="message" data-ph="fPh"></textarea></label>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn send" type="submit" data-t="send">Enviar</button>
+          <p id="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <footer><div class="wrap"><span>© 2026 Nikol Jaramillo</span><a class="cv" href="https://nikol000001.github.io/NikolEdits/CV_NIKOL_ES.pdf" target="_blank" rel="noopener">CV</a></div></footer>
+  </section>
+</main>
 
-        // --- 4. RENDER WEDDINGS ---
-        function renderWeddings() {
-            const grid = document.getElementById('weddingsGrid');
-            const emptyState = document.getElementById('emptyFavorites');
-            document.getElementById('favCount').textContent = favorites.length;
-
-            // Update filter button styles
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const isActive = btn.dataset.filter === currentFilter;
-                if (isActive) {
-                    btn.classList.add('bg-champagne', 'text-obsidian', 'border-champagne', 'font-medium');
-                    btn.classList.remove('bg-surface', 'text-ivory/75', 'border-ivory/15');
-                } else {
-                    btn.classList.remove('bg-champagne', 'text-obsidian', 'border-champagne', 'font-medium');
-                    btn.classList.add('bg-surface', 'text-ivory/75', 'border-ivory/15');
-                }
-            });
-
-            const filtered = currentFilter === 'favorites'
-                ? WEDDINGS.filter(w => favorites.includes(w.id))
-                : WEDDINGS;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                lucide.createIcons();
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map((wedding, idx) => {
-                const isFav = favorites.includes(wedding.id);
-                return `
-                <article class="group rounded-2xl bg-surface border border-ivory/10 hover:border-champagne/40 overflow-hidden flex flex-col transition-all duration-500 shadow-xl hover:shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
-                    <!-- Thumbnail with play trigger -->
-                    <div class="relative aspect-video overflow-hidden bg-black cursor-pointer" onclick="openModal('${wedding.id}')">
-                        <img src="${wedding.thumbnail}" alt="${wedding.title}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.src='https://placehold.co/640x360/141416/d4af37?text=NikolEdits'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-surface via-obsidian/20 to-transparent"></div>
-
-                        <!-- Duration badge -->
-                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-ivory/15 text-[11px] font-medium text-ivory tracking-wider">
-                            ${wedding.duration}
-                        </span>
-
-                        <!-- Favorite button -->
-                        <button onclick="event.stopPropagation(); toggleFavorite('${wedding.id}')" aria-label="Guardar en favoritas" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-ivory/15 flex items-center justify-center transition-colors ${isFav ? 'text-champagne border-champagne/60' : 'text-ivory/75 hover:text-champagne'}">
-                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-champagne' : ''}"></i>
-                        </button>
-
-                        <!-- Center play button -->
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-14 h-14 rounded-full bg-champagne/90 text-obsidian flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.45)] group-hover:scale-110 transition-transform duration-300">
-                                <i data-lucide="play" class="w-6 h-6 fill-obsidian ml-0.5"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Content -->
-                    <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex flex-wrap gap-2 mb-3">
-                            ${wedding.software.map(sw => `<span class="text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-md bg-obsidian border border-champagne/25 text-champagneLight">${sw}</span>`).join('')}
-                        </div>
-
-                        <h3 class="font-serif text-2xl text-ivory leading-snug mb-3 group-hover:text-champagneLight transition-colors">
-                            ${wedding.title}
-                        </h3>
-
-                        <p class="text-sm text-muted font-light leading-relaxed mb-5 flex-grow">
-                            ${wedding.summary}
-                        </p>
-
-                        <!-- Expandable Editing Notes -->
-                        <div class="border-t border-ivory/10 pt-4 mb-5">
-                            <button onclick="toggleNotes('${wedding.id}')" class="w-full flex items-center justify-between text-xs uppercase tracking-[0.18em] text-champagneLight hover:text-champagne transition-colors py-1">
-                                <span class="inline-flex items-center gap-2">
-                                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
-                                    Ver notas de edición
-                                </span>
-                                <i id="chevron-${wedding.id}" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
-                            </button>
-                            <div id="notes-${wedding.id}" class="accordion-content">
-                                <div class="pt-3 space-y-2.5 text-xs text-ivory/80 leading-relaxed bg-obsidian/60 p-4 rounded-xl border border-ivory/5 mt-2">
-                                    <p><strong class="text-champagneLight font-medium">Montaje:</strong> ${wedding.editingNotes.montaje}</p>
-                                    <p><strong class="text-champagneLight font-medium">Color Grading:</strong> ${wedding.editingNotes.color}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="grid grid-cols-2 gap-3 mt-auto">
-                            <button onclick="openModal('${wedding.id}')" class="py-2.5 px-4 rounded-xl bg-champagne/15 border border-champagne/40 text-champagneLight text-xs uppercase tracking-[0.14em] hover:bg-champagne hover:text-obsidian transition-all duration-300 flex items-center justify-center gap-1.5 font-medium">
-                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
-                                <span>Reproducir</span>
-                            </button>
-                            <a href="${wedding.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-obsidian border border-ivory/15 text-ivory/85 text-xs uppercase tracking-[0.14em] hover:border-ivory/40 hover:text-ivory transition-all duration-300 flex items-center justify-center gap-1.5">
-                                <span>YouTube</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function setFilter(filter) {
-            currentFilter = filter;
-            localStorage.setItem('nikoledits_filter', filter);
-            renderWeddings();
-        }
-
-        function toggleFavorite(id) {
-            if (favorites.includes(id)) {
-                favorites = favorites.filter(item => item !== id);
-            } else {
-                favorites.push(id);
-            }
-            localStorage.setItem('nikoledits_favorites', JSON.stringify(favorites));
-            renderWeddings();
-        }
-
-        function toggleNotes(id) {
-            const content = document.getElementById(`notes-${id}`);
-            const chevron = document.getElementById(`chevron-${id}`);
-            const isOpen = content.classList.contains('open');
-            content.classList.toggle('open');
-            chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
-
-        // --- 5. MODAL PLAYER ---
-        const modal = document.getElementById('videoModal');
-        const modalIframe = document.getElementById('modalIframe');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalMeta = document.getElementById('modalMeta');
-        const modalYoutubeLink = document.getElementById('modalYoutubeLink');
-
-        function openModal(id) {
-            const wedding = WEDDINGS.find(w => w.id === id);
-            if (!wedding) return;
-            modalTitle.textContent = wedding.title;
-            modalMeta.textContent = `Duración: ${wedding.duration} • Editado en Final Cut Pro & DaVinci Resolve`;
-            modalYoutubeLink.href = wedding.youtubeUrl;
-            modalIframe.src = `${wedding.embedUrl}?autoplay=1&rel=0`;
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modal.classList.remove('open');
-            modalIframe.src = '';
-            document.body.style.overflow = '';
-        }
-
-        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-        });
-
-        // --- 6. PROCESS TABS ---
-        function renderProcess() {
-            const tabsContainer = document.getElementById('processTabs');
-            const detailContainer = document.getElementById('processDetailContent');
-
-            tabsContainer.innerHTML = PROCESS_STEPS.map((step, index) => {
-                const isActive = index === activeProcessStep;
-                return `
-                <button onclick="selectProcessStep(${index})" class="w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center gap-4 ${isActive ? 'bg-surface border-champagne/60 shadow-lg' : 'bg-surface/40 border-ivory/10 hover:border-ivory/25'}">
-                    <span class="font-serif text-2xl ${isActive ? 'text-champagne' : 'text-ivory/40'}">${step.num}</span>
-                    <div class="flex-grow">
-                        <p class="text-sm font-medium ${isActive ? 'text-ivory' : 'text-ivory/75'}">${step.shortTitle}</p>
-                        <p class="text-[11px] uppercase tracking-[0.16em] ${isActive ? 'text-champagneLight' : 'text-muted'}">${step.tool}</p>
-                    </div>
-                    <i data-lucide="chevron-right" class="w-4 h-4 ${isActive ? 'text-champagne' : 'text-ivory/25'}"></i>
-                </button>`;
-            }).join('');
-
-            const current = PROCESS_STEPS[activeProcessStep];
-            detailContainer.innerHTML = `
-                <div class="flex items-center justify-between gap-4 mb-6">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian border border-champagne/30 text-champagneLight text-[11px] uppercase tracking-[0.2em]">
-                        <i data-lucide="${current.icon}" class="w-3.5 h-3.5 text-champagne"></i>
-                        <span>Paso ${current.num} — ${current.tool}</span>
-                    </span>
-                </div>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ivory mb-5 leading-tight">${current.title}</h3>
-                <p class="text-base text-muted font-light leading-relaxed mb-8">${current.description}</p>
-                <div class="flex items-center gap-2 pt-5 border-t border-ivory/10">
-                    ${PROCESS_STEPS.map((_, i) => `<div class="h-1 rounded-full transition-all duration-300 ${i === activeProcessStep ? 'w-10 bg-champagne' : 'w-3 bg-ivory/15'}"></div>`).join('')}
-                </div>
-            `;
-
-            lucide.createIcons();
-        }
-
-        function selectProcessStep(index) {
-            activeProcessStep = index;
-            renderProcess();
-        }
-
-        // --- 7. CONTACT FORM ---
-        document.getElementById('quoteForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const entry = {
-                name: document.getElementById('name').value.trim(),
-                email: document.getElementById('email').value.trim(),
-                projectType: document.getElementById('projectType').value,
-                weddingDate: document.getElementById('weddingDate').value,
-                message: document.getElementById('message').value.trim(),
-                submittedAt: new Date().toISOString()
-            };
-
-            const existing = JSON.parse(localStorage.getItem('nikoledits_quotes') || '[]');
-            existing.push(entry);
-            localStorage.setItem('nikoledits_quotes', JSON.stringify(existing));
-
-            this.reset();
-            const successBox = document.getElementById('formSuccess');
-            successBox.classList.remove('hidden');
-            setTimeout(() => {
-                successBox.classList.add('hidden');
-            }, 6000);
-        });
-
-        // --- 8. UI INIT, SCROLL REVEAL & NAV ---
-        document.getElementById('filterBar').addEventListener('click', (e) => {
-            const btn = e.target.closest('.filter-btn');
-            if (btn) setFilter(btn.dataset.filter);
-        });
-
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('#mobileMenu a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobileMenu').classList.add('hidden');
-            });
-        });
-
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 40) {
-                nav.classList.add('bg-obsidian/90', 'backdrop-blur-lg', 'border-ivory/10');
-                nav.classList.remove('border-transparent');
-            } else {
-                nav.classList.remove('bg-obsidian/90', 'backdrop-blur-lg', 'border-ivory/10');
-                nav.classList.add('border-transparent');
-            }
-        });
-
-        // Reveal on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Year & Initial Render
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-        renderWeddings();
-        renderProcess();
-    </script>
+<dialog id="player" aria-labelledby="pName">
+  <div class="top"><p><span id="pName"></span> <span class="soft" id="pInfo"></span></p><button type="button" class="t" id="close" data-t="close">Cerrar</button></div>
+  <div class="view"><iframe class="h" title="YouTube" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+  <div class="bot"><div class="steps"><button type="button" class="t" id="prev" data-t="prev">Anterior</button><button type="button" class="t" id="next" data-t="next">Siguiente</button><a class="t" id="yt" target="_blank" rel="noopener">YouTube</a></div><button type="button" class="btn" id="like" data-t="like">Quiero una así</button></div>
+</dialog>
+<script src="web/web.js?v=1"></script>
 </body>
 </html>
